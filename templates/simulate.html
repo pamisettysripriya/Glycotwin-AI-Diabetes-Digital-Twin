@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}Digital Twin Lab · GlycoTwin AI{% endblock %}
+{% block page_title %}Digital twin lab <span class="title-muted">/ Scenario simulator</span>{% endblock %}
+{% block content %}
+<div class="intro-row">
+  <div>
+    <div class="tag"><span class="spark">✦</span> PATIENT-SPECIFIC SIMULATION</div>
+    <h1 class="section-title">Select a saved patient.</h1>
+    <p class="section-desc">Choose a profile already created in My Digital Twins. GlycoTwin will use its saved clinical measurements and care details to estimate follow-up HbA1c for each available treatment scenario.</p>
+  </div>
+  <div class="step-badge">01 <span>/ SELECT PROFILE</span></div>
+</div>
+<div class="form-layout">
+  <div class="panel form-panel">
+    {% if profiles %}
+    <form method="post">
+      <div class="form-section-head">
+        <span class="section-number">01</span>
+        <div><h2>Existing patient profiles</h2><p>No need to enter the patient's information again.</p></div>
+      </div>
+      <div class="field-grid">
+        <label class="full-field">Patient profile
+          <select name="profile_id" required>
+            <option value="">Select a saved profile…</option>
+            {% for p in profiles %}
+            {% set d = p.payload_json|from_json %}
+            <option value="{{ p.id }}">{{ p.display_name }} — Age {{ d.get('age_years', '—') }}, HbA1c {{ d.get('baseline_hba1c_percent', '—') }}%</option>
+            {% endfor %}
+          </select>
+        </label>
+      </div>
+      <div class="form-actions">
+        <span class="privacy-note">Only profiles you are authorized to access are listed.</span>
+        <button class="primary-btn" type="submit">Run treatment predictions ↗</button>
+      </div>
+    </form>
+    {% else %}
+      <div class="form-section-head">
+        <span class="section-number">!</span>
+        <div><h2>No saved profiles found</h2><p>Create a patient profile first. It will appear here automatically.</p></div>
+      </div>
+      <a class="primary-btn" href="{{ url_for('profile_form') }}">＋ Create patient profile</a>
+    {% endif %}
+  </div>
+  <aside class="panel side-info">
+    <div class="mini-orb"><span>G+</span></div>
+    <div class="eyebrow">SIMULATION ENGINE</div>
+    <h3>One saved profile.<br><em>Eight possible paths.</em></h3>
+    <p>The selected profile's stored clinical measurements are reused for every treatment scenario.</p>
+    <div class="side-stat"><b>08</b><span>treatment scenarios</span></div>
+    <div class="side-stat"><b>04</b><span>regression models evaluated</span></div>
+    <div class="disclaimer">For research demonstration only. Not a diagnosis or treatment recommendation.</div>
+  </aside>
+</div>
+{% endblock %}
