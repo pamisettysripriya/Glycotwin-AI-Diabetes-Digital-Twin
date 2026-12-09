@@ -1,6 +1,6 @@
-# GlycoTwin AI — AI-Based Digital Twin Framework for Type-2 Diabetes
+# GlycoTwin AI - AI-Based Digital Twin Framework for Type-2 Diabetes
 
-An interactive Flask web application that constructs a patient-specific Digital Twin profile and predicts follow-up HbA1c outcomes across eight distinct treatment scenarios (`T01`–`T08`).
+An interactive Flask web application that constructs a patient-specific Digital Twin profile and predicts follow-up HbA1c outcomes across eight distinct treatment scenarios (`T01`-`T08`).
 
 ## Tech Stack
 - **Backend:** Python, Flask, SQLite (SQLAlchemy ORM)
