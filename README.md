@@ -94,25 +94,47 @@ This project demonstrates how Predictive Machine Learning and interactive web da
 glycotwin-ai-diabetes-digital-twin
 │
 ├── app.py
-├── train.py
-├── requirements.txt
-├── t2d_digital_twin_complete_treatment_dataset.csv
-├── t2d_hba1c_model.joblib
+├── README.md
 │
-├── templates
-│   ├── base.html
-│   ├── login.html
-│   ├── register.html
-│   ├── dashboard.html
-│   ├── profile_form.html
-│   ├── simulate.html
-│   └── results.html
+├── database
+│   ├── __init__.py
+│   ├── database.py
+│   ├── digital_twin_service.py
+│   ├── init_db.py
+│   ├── prediction_service.py
+│   ├── test_db.py
+│   └── models
+│       ├── __init__.py
+│       ├── digital_twin.py
+│       ├── patient.py
+│       ├── prediction.py
+│       ├── profile.py
+│       └── user.py
+│
+├── models
+│   └── evaluation.json
+│
+├── src
+│   ├── data_loader.py
+│   ├── evaluate.py
+│   ├── inference.py
+│   ├── preprocessing.py
+│   └── train.py
 │
 ├── static
-│   ├── css
-│   └── js
+│   └── app.css
 │
-└── README.md
+└── templates
+    ├── auth.html
+    ├── base.html
+    ├── compare.html
+    ├── dashboard.html
+    ├── models.html
+    ├── patients.html
+    ├── profile_form.html
+    ├── profiles.html
+    ├── results.html
+    └── simulate.html
 ```
 
 ---
